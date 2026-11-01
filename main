@@ -144,21 +144,7 @@ void KEY_ISR(void) {
   *(KEY_ptr + 3) = pressed;
 }
 
-void set_mtimer(void) {
-  volatile int* mtime_ptr = (int*)MTIME_BASE;
-  unsigned int mtime_h, mtime_l, carry, mtimecmp_l;
 
-  do {
-    mtime_h = *(mtime_ptr + 1);
-    mtime_l = *(mtime_ptr);
-  } while (*(mtime_ptr + 1) != mtime_h);
-
-  mtimecmp_l = mtime_l + quarter_clock;
-  carry = mtimecmp_l < mtime_l ? 1 : 0;
-
-  *(mtime_ptr + 2) = mtimecmp_l;
-  *(mtime_ptr + 3) = mtime_h + carry;
-}
 
 void set_itimer(void) {
   volatile int* timer_ptr = (int*)TIMER_BASE;
