@@ -983,7 +983,7 @@ int main(void) {
 for (int i = 0; i < sizeof(beep)/4; i++) {
     beep_words[i] = (beep[4*i] << 24) |
                (beep[4*i + 1] << 16) |
-               (beep[4*i + 2] << 8) |
+               (beep[4*i + 2] <<7 ) |
                (beep[4*i + 3]);
 }
 audio_playback_mono(beep_words, samples_n); 
